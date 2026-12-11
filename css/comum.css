@@ -37,7 +37,7 @@ html { scroll-behavior: smooth; }
 }
 .chip:hover { background: var(--amarelo); }
 
-/* Pontos do manequim, pulsando de leve */
+/* Pontos do mapa do corpo, pulsando de leve */
 .ponto {
   position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 999px;
   background: var(--verde); box-shadow: 0 0 0 5px rgba(63, 118, 110, .25);
