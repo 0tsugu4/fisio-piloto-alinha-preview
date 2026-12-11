@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fichas do paciente · Cadastro e anamnese · Alinha Fisioterapia</title>
+  <meta name="description" content="Preencha a ficha de cadastro e a anamnese antes da primeira consulta na Alinha Fisioterapia: envie pelo WhatsApp ou imprima e traga preenchida.">
+  <meta property="og:title" content="Fichas do paciente · Alinha Fisioterapia">
+  <meta property="og:image" content="imagens/fotos/card-fichas.webp">
+  <meta name="theme-color" content="#3F766E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='7' y='2' width='12' height='6' rx='3' fill='%233F766E'/%3E%3Crect x='7' y='10' width='12' height='6' rx='3' fill='%233F766E' opacity='.75'/%3E%3Crect x='7' y='18' width='12' height='6' rx='3' fill='%233F766E' opacity='.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/comum.js"></script>
+  <link rel="stylesheet" href="css/comum.css">
+</head>
+<body class="bg-fundo text-tinta font-sans antialiased">
+  <div data-topo></div>
+
+  <main id="conteudo" class="mx-auto max-w-[1200px] px-5">
+    <!-- Topo da página -->
+    <section class="pt-10 md:pt-14 grid md:grid-cols-12 gap-8 items-end" data-sem-impressao>
+      <div class="md:col-span-7 entra">
+        <p class="text-[11px] font-bold uppercase tracking-[.14em] text-cinza"><a href="index.html" class="hover:underline">Início</a> / Fichas do paciente</p>
+        <h1 class="mt-3 font-serif font-light text-[clamp(40px,5vw,64px)] leading-[1.04]">Ganhe tempo na primeira consulta</h1>
+        <p class="mt-5 text-[15px] leading-[1.8] text-cinza max-w-[56ch]">Preencha as duas fichas antes de vir. Você escolhe: mandar pelo WhatsApp ou imprimir e trazer preenchida.</p>
+      </div>
+      <div class="md:col-span-5 bg-menta-clara rounded-[24px] p-6 text-[14px] leading-relaxed">
+        <p class="font-semibold">Sobre os seus dados</p>
+        <p class="mt-2 text-cinza">O site não guarda nada: as respostas vão direto para a conversa com a clínica. Se preferir não mandar informações de saúde pelo WhatsApp, imprima e traga no dia.</p>
+      </div>
+    </section>
+
+    <nav class="mt-10 flex flex-wrap gap-2" aria-label="Fichas" data-sem-impressao>
+      <a class="chip !bg-creme" href="#cadastro"><span class="text-verde" data-icone="mais"></span>1. Ficha de cadastro</a>
+      <a class="chip !bg-creme" href="#anamnese"><span class="text-verde" data-icone="mais"></span>2. Ficha de anamnese</a>
+    </nav>
+
+    <!-- Cadastro -->
+    <section id="cadastro" class="mt-6 bg-creme rounded-[28px] p-6 md:p-10 scroll-mt-6" aria-labelledby="t-cadastro">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="rotulo">Ficha 1</p><h2 id="t-cadastro" class="titulo mt-2">Cadastro</h2></div>
+        <p class="text-[13px] text-cinza">* obrigatório</p>
+      </div>
+      <form class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" data-whats="Olá! Segue a minha ficha de cadastro." novalidate>
+        <div class="sm:col-span-2"><label for="c-nome" class="rotulo-campo">Nome completo *</label><input id="c-nome" class="campo" autocomplete="name" required maxlength="100"></div>
+        <div><label for="c-nasc" class="rotulo-campo">Data de nascimento *</label><input id="c-nasc" class="campo" type="date" autocomplete="bday" required></div>
+        <div><label for="c-tel" class="rotulo-campo">WhatsApp *</label><input id="c-tel" class="campo" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(62) 90000-0000"></div>
+        <div><label for="c-email" class="rotulo-campo">E-mail</label><input id="c-email" class="campo" type="email" autocomplete="email" maxlength="100"></div>
+        <div><label for="c-prof" class="rotulo-campo">Profissão</label><input id="c-prof" class="campo" maxlength="60" placeholder="Ex.: professora"></div>
+        <div><label for="c-conv" class="rotulo-campo">Convênio</label><input id="c-conv" class="campo" maxlength="60" placeholder="Ou “particular”"></div>
+        <div><label for="c-carteira" class="rotulo-campo">Nº da carteirinha</label><input id="c-carteira" class="campo" maxlength="30" inputmode="numeric"></div>
+        <div><label for="c-origem" class="rotulo-campo">Como conheceu a clínica</label>
+          <select id="c-origem" class="campo"><option value="">Escolha</option><option>Indicação de médico</option><option>Indicação de amigo</option><option>Instagram</option><option>Google</option><option>Outro</option></select></div>
+        <p class="sm:col-span-2 lg:col-span-3 bg-white rounded-xl px-4 py-3 text-[14px] border-l-[3px] border-[#B4532A]" data-erro hidden role="alert"></p>
+        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-3" data-sem-impressao>
+          <button class="bg-verde text-white font-semibold text-[14px] rounded-full px-7 min-h-[48px] hover:bg-verde-escuro transition-colors">Enviar pelo WhatsApp</button>
+          <button type="button" class="botao-contorno !min-h-[48px]" data-imprimir>Imprimir fichas</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Anamnese -->
+    <section id="anamnese" class="mt-6 bg-creme rounded-[28px] p-6 md:p-10 scroll-mt-6" aria-labelledby="t-anamnese">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="rotulo">Ficha 2</p><h2 id="t-anamnese" class="titulo mt-2">Anamnese: conte sobre a sua dor</h2></div>
+        <p class="text-[13px] text-cinza">* obrigatório</p>
+      </div>
+      <form class="mt-8 grid md:grid-cols-2 gap-5" data-whats="Olá! Segue a minha ficha de anamnese." novalidate>
+        <div class="md:col-span-2"><label for="n-nome" class="rotulo-campo">Nome completo *</label><input id="n-nome" class="campo" autocomplete="name" required maxlength="100"></div>
+        <div class="md:col-span-2"><label for="n-queixa" class="rotulo-campo">Onde dói e como é a dor *</label><textarea id="n-queixa" class="campo !rounded-[18px] min-h-[100px]" required maxlength="600" placeholder="Ex.: dor na lombar que desce para a perna direita"></textarea></div>
+        <div><label for="n-tempo" class="rotulo-campo">Há quanto tempo</label>
+          <select id="n-tempo" class="campo"><option value="">Escolha</option><option>Menos de 1 semana</option><option>1 a 4 semanas</option><option>1 a 6 meses</option><option>Mais de 6 meses</option></select></div>
+        <div><label for="n-nota" class="rotulo-campo">Intensidade hoje (0 = sem dor, 10 = a pior)</label>
+          <select id="n-nota" class="campo"><option value="">Escolha</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+        <div><label for="n-piora" class="rotulo-campo">O que piora</label><input id="n-piora" class="campo" maxlength="150" placeholder="Ex.: ficar sentado, subir escada"></div>
+        <div><label for="n-melhora" class="rotulo-campo">O que melhora</label><input id="n-melhora" class="campo" maxlength="150" placeholder="Ex.: deitar, calor, remédio"></div>
+        <div><label for="n-cirurgia" class="rotulo-campo">Cirurgias e fraturas</label><input id="n-cirurgia" class="campo" maxlength="150" placeholder="Qual e quando"></div>
+        <div><label for="n-remedio" class="rotulo-campo">Remédios de uso contínuo</label><input id="n-remedio" class="campo" maxlength="150"></div>
+        <div><label for="n-exames" class="rotulo-campo">Exames que já fez</label><input id="n-exames" class="campo" maxlength="150" placeholder="Ex.: ressonância da lombar em 2026"></div>
+        <div><label for="n-ativ" class="rotulo-campo">Atividade física</label><input id="n-ativ" class="campo" maxlength="150" placeholder="Qual e quantas vezes por semana"></div>
+        <div class="md:col-span-2 grid sm:grid-cols-2 gap-3 text-[14px]">
+          <p class="sm:col-span-2 rotulo-campo !mb-0">Marque o que se aplica</p>
+          <label class="flex items-center gap-3 bg-white rounded-xl px-4 min-h-[48px]" for="n-formiga"><input id="n-formiga" type="checkbox" class="w-5 h-5 accent-[#3F766E]">Formigamento ou dormência</label>
+          <label class="flex items-center gap-3 bg-white rounded-xl px-4 min-h-[48px]" for="n-noite"><input id="n-noite" type="checkbox" class="w-5 h-5 accent-[#3F766E]">A dor acorda à noite</label>
+          <label class="flex items-center gap-3 bg-white rounded-xl px-4 min-h-[48px]" for="n-pressao"><input id="n-pressao" type="checkbox" class="w-5 h-5 accent-[#3F766E]">Pressão alta</label>
+          <label class="flex items-center gap-3 bg-white rounded-xl px-4 min-h-[48px]" for="n-gestante"><input id="n-gestante" type="checkbox" class="w-5 h-5 accent-[#3F766E]">Gestante</label>
+        </div>
+        <p class="md:col-span-2 bg-white rounded-xl px-4 py-3 text-[14px] border-l-[3px] border-[#B4532A]" data-erro hidden role="alert"></p>
+        <div class="md:col-span-2 flex flex-wrap gap-3" data-sem-impressao>
+          <button class="bg-verde text-white font-semibold text-[14px] rounded-full px-7 min-h-[48px] hover:bg-verde-escuro transition-colors">Enviar pelo WhatsApp</button>
+          <button type="button" class="botao-contorno !min-h-[48px]" data-imprimir>Imprimir fichas</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div data-rodape></div>
+  <script>montaPagina();</script>
+</body>
+</html>
